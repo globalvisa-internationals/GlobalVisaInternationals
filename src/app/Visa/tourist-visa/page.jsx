@@ -1,10 +1,11 @@
-// import styles from "@/app/Visa/tourist-visa/tourist.module.css";
-import Head from "next/head";
-import styles from './TouristVisa.module.css';
+import styles from "./TouristVisa.module.css";
+import { Archivo_Black, DM_Sans } from "next/font/google";
 import { ReviewSchema } from "@/Components/ReviewSchema";
 import ReviewCarousel from "@/Components/ReviewCarousel";
 import VisaForm from "@/Components/VisaForm";
-// import VisaForm from "";
+
+const displayFont = Archivo_Black({ subsets: ["latin"], weight: "400", variable: "--font-display" });
+const bodyFont = DM_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata = {
   title: "Tourist Visa Assistance: Canada, USA, UK, Schengen & More | Global Visa Internationals",
@@ -77,490 +78,309 @@ export const metadata = {
   },
 };
 
+const PHONE_DISPLAY = "+91-7022213466";
+const PHONE_LINK = "tel:+917022213466";
+const WHATSAPP_LINK = "https://wa.me/917022213466";
+const EMAIL = "operations@globalvisainternational.com";
 
-export default function Schengen_Visa_Assistance() {
-  const pageUrl = metadata.alternates.canonical;
+const destinations = [
+  { code: "JFK", name: "United States", visa: "B1/B2 visa", text: "Visit family, explore national parks, or experience the American dream. We handle tourist and business visitor visas with high success rates." },
+  { code: "LHR", name: "United Kingdom", visa: "Standard Visitor visa", text: "Explore historic landmarks, royal palaces, and vibrant cities. Visitor visa processing with expert documentation support." },
+  { code: "YYZ", name: "Canada", visa: "Visitor visa", text: "Experience stunning landscapes and multicultural cities. Visitor visa applications handled professionally." },
+  { code: "SYD", name: "Australia", visa: "Visitor visa (subclass 600)", text: "Discover the Land Down Under with our expertise in tourism and family visit applications." },
+  { code: "CDG", name: "Schengen countries", visa: "Schengen tourist visa", text: "Access 29 European countries with one visa. We handle applications for all member states." },
+  { code: "DXB", name: "UAE (Dubai)", visa: "Tourist visa", text: "Experience luxury and innovation in the Middle East. Visa processing for Dubai and all UAE emirates." },
+  { code: "SIN", name: "Singapore", visa: "Tourist visa", text: "Visit Asia’s most modern city-state. Quick processing for tourist visas and electronic travel authorizations." },
+  { code: "NRT", name: "Japan", visa: "Temporary visitor visa", text: "Explore ancient traditions and cutting-edge technology, with complete application support." },
+  { code: "BKK", name: "Thailand", visa: "Tourist visa or exemption", text: "Discover tropical paradise and rich cultural heritage. Tourist visa and visa exemption guidance." },
+  { code: "AKL", name: "New Zealand", visa: "Visitor visa", text: "Experience breathtaking natural beauty. Processing for tourism and family visits." },
+  { code: "JNB", name: "South Africa", visa: "Tourist visa", text: "Safari adventures and stunning coastlines await. Tourist visa assistance for your trip." },
+];
 
-  const breadcrumbJsonLd = {
+const services = [
+  { title: "Documentation support", items: ["Document checklist preparation", "Application form assistance", "Cover letter drafting", "Travel itinerary planning", "Financial documentation review", "Supporting document verification"] },
+  { title: "Application processing", items: ["Application form completion", "Embassy appointment booking", "Biometric scheduling", "Fee payment guidance", "Application tracking", "Status updates and follow-ups"] },
+  { title: "Interview preparation", items: ["Mock interview sessions", "Common question preparation", "Confidence building techniques", "Embassy protocol guidance", "Do’s and don’ts briefing", "Country-specific tips"] },
+  { title: "Travel planning", items: ["Trip itinerary suggestions", "Hotel booking guidance", "Travel insurance advice", "Flight reservation tips", "Local contact arrangements", "Travel tips and recommendations"] },
+  { title: "Family visas", items: ["Group visa applications", "Family reunion visas", "Minor travel documentation", "Spouse and dependent visas", "Multi-generational travel support", "Family invitation letters"] },
+  { title: "Extension and renewal", items: ["Extension application support", "Visa renewal processing", "Change of status guidance", "Multiple entry visa assistance", "Long-stay visa consultation", "Overstay resolution support"] },
+];
+
+const steps = [
+  { title: "Free consultation", text: "Contact us for a complimentary assessment of your travel plans and visa requirements." },
+  { title: "Documentation", text: "We give you a customized checklist and help you gather every necessary document." },
+  { title: "Application preparation", text: "Our experts prepare your application carefully to improve your approval chances." },
+  { title: "Submission and follow-up", text: "We submit your application, track its progress, and keep you informed." },
+  { title: "Visa decision and briefing", text: "Once your visa is approved, we give you a pre-departure briefing. You’re ready to travel." },
+];
+
+const requirements = [
+  { title: "Valid passport", text: "At least 6 months’ validity beyond your intended stay, with enough blank pages." },
+  { title: "Application form", text: "Completed visa application form with accurate information and recent photographs." },
+  { title: "Financial proof", text: "Bank statements, employment letters, or sponsorship documents showing sufficient funds." },
+  { title: "Travel itinerary", text: "Flight reservations, hotel bookings, and detailed plans for your trip." },
+  { title: "Travel insurance", text: "Travel medical insurance covering your entire stay (required for many countries)." },
+  { title: "Supporting documents", text: "Employment verification, leave approval, property ownership, or family ties documents." },
+];
+
+const benefits = [
+  { title: "High success rate", text: "Over 95% visa approval rate, backed by years of expertise." },
+  { title: "Fast processing", text: "Expedited services for urgent travel needs, with priority handling." },
+  { title: "Expert guidance", text: "Experienced consultants with in-depth knowledge of immigration rules." },
+  { title: "Secure process", text: "Confidential handling of your documents with complete data protection." },
+  { title: "Personal support", text: "A dedicated consultant on your case from start to finish." },
+  { title: "Global reach", text: "Visa services for 180+ countries, with embassy relationships worldwide." },
+];
+
+const testimonials = [
+  { quote: "Global Visa Internationals made my Europe trip possible! Their team handled everything professionally, and I got my Schengen visa within 2 weeks. Highly recommended!", author: "Priya Sharma, Mumbai" },
+  { quote: "I was worried about my US tourist visa application, but the consultants guided me through every step. The interview preparation was excellent. Thank you for making my dream vacation happen!", author: "Rajesh Kumar, Delhi" },
+  { quote: "Professional, efficient, and supportive. They helped our entire family get visas for Canada. The process was smooth, and we felt confident throughout. Worth every penny!", author: "Meena Patel, Ahmedabad" },
+];
+
+// Used for both the visible FAQ and the FAQ structured data, so they always match.
+const faqs = [
+  { q: "How long does it take to process a tourist visa?", a: "Processing times vary by country, ranging from 3-5 business days to 4-6 weeks. We provide accurate timelines for your destination and offer expedited services where available." },
+  { q: "How long does it take to get a Schengen tourist visa from India?", a: "On average, a Schengen tourist visa from India takes 15 to 21 working days after submission, depending on the embassy and travel season." },
+  { q: "What documents are required for a tourist visa?", a: "The basic documents include a valid passport, recent photographs, travel itinerary, proof of funds, employment proof, and accommodation details. Requirements may vary by country." },
+  { q: "What is your success rate for visa applications?", a: "We maintain a success rate of over 95% across all tourist visa categories. Careful documentation and application preparation improve your chances of approval." },
+  { q: "Can you help if my visa was previously rejected?", a: "Yes. We handle reapplication cases. Our team will review your previous refusal, address the issues, and build a stronger application." },
+  { q: "Do you assist with visa interview preparation?", a: "Yes, for USA, UK, and Canada visas we provide mock interview preparation, guidance, and practice sessions." },
+  { q: "Do I need to visit your office in person?", a: "Not necessarily. We welcome in-person consultations, and we also offer video consultations, digital document submission, and remote application support." },
+  { q: "What if my travel plans are urgent?", a: "We offer expedited visa services for urgent travel. Contact us immediately and we’ll assess what fast-track options are available." },
+  { q: "How much do your services cost?", a: "Our fees depend on the destination and service level. Consultancy fees do not include embassy visa fees, except in some cases such as Singapore visas, where the visa fee is bundled. We give you a clear breakdown before starting your application." },
+];
+
+const pageUrl = metadata.alternates.canonical;
+
+const jsonLd = [
+  {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.globalvisainternationals.com"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Schengen Visa",
-        "item": pageUrl
-      }
-    ]
-  };
-
-  const travelAgencyJsonLd = {
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.globalvisainternationals.com" },
+      { "@type": "ListItem", position: 2, name: "Tourist Visa", item: pageUrl },
+    ],
+  },
+  {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
-    "name": "Global Visa Internationals",
-    "url": "https://www.globalvisainternationals.com",
-    "logo": "https://www.globalvisainternationals.com/gvilogo.png",
-    "description": "Global Visa Internationals is a trusted travel visa consultancy in Bangalore. We assist with Tourist, Visitor, and Business visas for Canada, USA, UK, Schengen, Australia, Dubai, Singapore, New Zealand, and more.",
-    "telephone": "+91-7022213466",
-    "address": {
+    name: "Global Visa Internationals",
+    url: "https://www.globalvisainternationals.com",
+    logo: "https://www.globalvisainternationals.com/gvilogo.png",
+    description: "Global Visa Internationals is a travel visa consultancy in Bangalore. We assist with Tourist, Visitor, and Business visas for Canada, USA, UK, Schengen, Australia, Dubai, Singapore, New Zealand, and more.",
+    telephone: PHONE_DISPLAY,
+    address: {
       "@type": "PostalAddress",
-      "streetAddress": "MG Road",
-      "addressLocality": "Bengaluru",
-      "addressRegion": "Karnataka",
-      "postalCode": "560025",
-      "addressCountry": "IN"
+      streetAddress: "MG Road",
+      addressLocality: "Bengaluru",
+      addressRegion: "Karnataka",
+      postalCode: "560025",
+      addressCountry: "IN",
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 12.9716,
-      "longitude": 77.5946
-    },
-    "openingHoursSpecification": [
+    geo: { "@type": "GeoCoordinates", latitude: 12.9716, longitude: 77.5946 },
+    openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday"
-        ],
-        "opens": "10:00",
-        "closes": "18:00"
-      }
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "10:00",
+        closes: "18:00",
+      },
     ],
-    "sameAs": [
+    sameAs: [
       "https://www.facebook.com/globalvisainternationals/",
       "https://www.instagram.com/globalvisa_internationals/",
       "https://www.linkedin.com/company/global-visa-internationals/",
       "https://x.com/GLOBALVISA1505",
       "https://www.youtube.com/@globalVisaInternationals",
-      "https://www.google.com/maps/place/Global+Visa+Internationals"
-    ]
-  };
-
-  const faqJsonLd = {
+      "https://www.google.com/maps/place/Global+Visa+Internationals",
+    ],
+  },
+  {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How long does it take to get a Schengen tourist visa from India?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "On average, a Schengen tourist visa from India takes 15 to 21 working days after submission, depending on the embassy and travel season."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can Global Visa Internationals help with USA, UK, and Canada tourist visas?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we provide complete assistance for USA, UK, Canada, Schengen, Australia, Dubai, Singapore, and New Zealand tourist visas."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What documents are required for a tourist visa?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The basic documents include a valid passport, recent photographs, travel itinerary, proof of funds, employment proof, and accommodation details. Requirements may vary by country."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you assist with visa interview preparation?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, for USA, UK, and Canada visas we provide mock interview preparation, guidance, and practice sessions to help applicants succeed."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is visa fee included in the service charges?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Our consultancy fees do not include embassy visa fees, except in some cases like Singapore visas where the visa fee is bundled. We will provide a clear breakdown before starting your application."
-        }
-      }
-    ]
-  };
+    mainEntity: faqs.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  },
+];
 
+export default function TouristVisaPage() {
   return (
-    <>
-      <div className={styles.header}>
-        <h1>🌍 Tourist & Visitor Visa Services</h1>
-        <p>Your Gateway to Exploring the World with Confidence</p>
-      </div>
+    <div className={`${displayFont.variable} ${bodyFont.variable} ${styles.page}`}>
+      {jsonLd.map((data) => (
+        <script
+          key={data["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+        />
+      ))}
 
-      <div className={styles.container}>
-        <div className={styles.introSection}>
-          <h2>Transform Your Travel Dreams into Reality</h2>
-          <p>Planning your dream vacation or visiting loved ones abroad? At Global Visa Internationals, we specialize in making your international travel aspirations come true. With our expert guidance and comprehensive support, obtaining a tourist or visitor visa for any destination becomes a seamless, stress-free experience.</p>
-          <p>Whether you&apos;re dreaming of exploring ancient European cities, experiencing vibrant Asian cultures, witnessing African safaris, or visiting family across continents, we&apos;re here to turn those dreams into boarding passes. Our dedicated team of visa specialists possesses in-depth knowledge of immigration requirements for over 180+ countries worldwide.</p>
+      <header className={styles.hero}>
+        <div className={styles.wrap}>
+          <div className={styles.heroTop}>
+            <h1>Tourist &amp; Visitor Visa Services</h1>
+            <div>
+              <p>Your gateway to exploring the world with confidence. We check your documents, prepare your application, and follow it through to a decision.</p>
+              <div className={styles.actions}>
+                <a className={styles.btnPrimary} href="#enquiry">Start your enquiry</a>
+                <a className={styles.btnGhost} href={PHONE_LINK}>Call {PHONE_DISPLAY}</a>
+              </div>
+            </div>
+          </div>
+
+          <section className={styles.board} aria-labelledby="destinations-title">
+            <div className={styles.boardHead}>
+              <h2 id="destinations-title">Popular tourist visa destinations</h2>
+              <p>We process visitor visas worldwide. These are among our most requested.</p>
+            </div>
+            <ul>
+              {destinations.map((d, i) => (
+                <li key={d.code} className={styles.boardRow}>
+                  <span className={styles.code} style={{ "--row": i }} aria-hidden="true">{d.code}</span>
+                  <div className={styles.place}>
+                    <h3>{d.name}</h3>
+                    <span>{d.visa}</span>
+                  </div>
+                  <p>{d.text}</p>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.boardFoot}>
+              Going somewhere else? We cover 170+ more countries. <a href="#enquiry">Ask about your destination</a>
+            </p>
+          </section>
         </div>
+      </header>
 
-        <section className={styles.popularDestinations}>
-          <h2>Popular Tourist Visa Destinations We Serve</h2>
-          <p className={styles.destinationSubtitle}>We process tourist and visitor visas for all countries worldwide. Here are some of our most requested destinations:</p>
-
-          <div className={styles.destinationsGrid}>
-            <div className={styles.destinationItem}>
-              <h4>🇺🇸 United States (B1/B2 Visa)</h4>
-              <p>Visit family, explore national parks, or experience the American dream. We handle tourist and business visitor visas with high success rates.</p>
-            </div>
-
-            <div className={styles.destinationItem}>
-              <h4>🇬🇧 United Kingdom</h4>
-              <p>Explore historic landmarks, royal palaces, and vibrant cities. Standard visitor visa processing with expert documentation support.</p>
-            </div>
-
-            <div className={styles.destinationItem}>
-              <h4>🇨🇦 Canada</h4>
-              <p>Experience stunning landscapes and multicultural cities. Visitor visa and eTA applications handled professionally.</p>
-            </div>
-
-            <div className={styles.destinationItem}>
-              <h4>🇦🇺 Australia</h4>
-              <p>Discover the Land Down Under with our Visitor visa (subclass 600) expertise for tourism and family visits.</p>
-            </div>
-
-            <div className={styles.destinationItem}>
-              <h4>🇪🇺 Schengen Countries</h4>
-              <p>Access 27 European countries with one visa. We specialize in Schengen tourist visa applications for all member states.</p>
-            </div>
-
-            <div className={styles.destinationItem}>
-              <h4>🇦🇪 UAE (Dubai)</h4>
-              <p>Experience luxury and innovation in the Middle East. Tourist visa processing for Dubai and all UAE emirates.</p>
-            </div>
-
-            <div className={styles.destinationItem}>
-              <h4>🇸🇬 Singapore</h4>
-              <p>Visit Asia&apos;s most modern city-state. Quick processing for Singapore tourist visas and electronic travel authorizations.</p>
-            </div>
-
-            <div className={styles.destinationItem}>
-              <h4>🇯🇵 Japan</h4>
-              <p>Explore ancient traditions and cutting-edge technology. Complete support for Japanese temporary visitor visas.</p>
-            </div>
-
-            <div className={styles.destinationItem}>
-              <h4>🇹🇭 Thailand</h4>
-              <p>Discover tropical paradise and rich cultural heritage. Tourist visa and visa exemption guidance for Thailand.</p>
-            </div>
-
-            <div className={styles.destinationItem}>
-              <h4>🇳🇿 New Zealand</h4>
-              <p>Experience breathtaking natural beauty. Visitor visa processing for New Zealand tourism and family visits.</p>
-            </div>
-
-            <div className={styles.destinationItem}>
-              <h4>🇿🇦 South Africa</h4>
-              <p>Safari adventures and stunning coastlines await. Tourist visa assistance for South African exploration.</p>
-            </div>
-
-            <div className={styles.destinationItem}>
-              <h4>And 170+ More Countries!</h4>
-              <p>From Asia to South America, Africa to Oceania - we process tourist visas for virtually every destination worldwide.</p>
-            </div>
-          </div>
-        </section>
-
-        <div className={styles.servicesGrid}>
-          <div className={styles.serviceCard}>
-            <h3>📋 Complete Documentation Support</h3>
-            <ul>
-              <li>Document checklist preparation</li>
-              <li>Application form assistance</li>
-              <li>Cover letter drafting</li>
-              <li>Travel itinerary planning</li>
-              <li>Financial documentation review</li>
-              <li>Supporting document verification</li>
-            </ul>
-          </div>
-
-          <div className={styles.serviceCard}>
-            <h3>💼 Visa Application Processing</h3>
-            <ul>
-              <li>Application form completion</li>
-              <li>Embassy appointment booking</li>
-              <li>Biometric scheduling</li>
-              <li>Fee payment guidance</li>
-              <li>Application tracking</li>
-              <li>Status updates and follow-ups</li>
-            </ul>
-          </div>
-
-          <div className={styles.serviceCard}>
-            <h3>🎯 Interview Preparation</h3>
-            <ul>
-              <li>Mock interview sessions</li>
-              <li>Common question preparation</li>
-              <li>Confidence building techniques</li>
-              <li>Embassy protocol guidance</li>
-              <li>Do&apos;s and don&apos;ts briefing</li>
-              <li>Country-specific tips</li>
-            </ul>
-          </div>
-
-          <div className={styles.serviceCard}>
-            <h3>✈️ Travel Planning Assistance</h3>
-            <ul>
-              <li>Trip itinerary suggestions</li>
-              <li>Hotel booking guidance</li>
-              <li>Travel insurance advice</li>
-              <li>Flight reservation tips</li>
-              <li>Local contact arrangements</li>
-              <li>Travel tips and recommendations</li>
-            </ul>
-          </div>
-
-          <div className={styles.serviceCard}>
-            <h3>👨‍👩‍👧‍👦 Family Visa Services</h3>
-            <ul>
-              <li>Group visa applications</li>
-              <li>Family reunion visas</li>
-              <li>Minor travel documentation</li>
-              <li>Spouse and dependent visas</li>
-              <li>Multi-generational travel support</li>
-              <li>Family invitation letters</li>
-            </ul>
-          </div>
-
-          <div className={styles.serviceCard}>
-            <h3>🔄 Visa Extension & Renewal</h3>
-            <ul>
-              <li>Extension application support</li>
-              <li>Visa renewal processing</li>
-              <li>Change of status guidance</li>
-              <li>Multiple entry visa assistance</li>
-              <li>Long-stay visa consultation</li>
-              <li>Overstay resolution support</li>
-            </ul>
+      <section className={styles.section}>
+        <div className={`${styles.wrap} ${styles.split}`}>
+          <h2>Turn your travel plans into boarding passes</h2>
+          <div className={styles.prose}>
+            <p>Planning a holiday or visiting loved ones abroad? Global Visa Internationals helps you get your tourist or visitor visa with expert guidance and support at every stage.</p>
+            <p>Whether you want to explore historic European cities, experience Asian cultures, go on an African safari, or visit family across continents, our visa specialists know the immigration requirements of more than 180 countries.</p>
           </div>
         </div>
+      </section>
 
-        <section className={styles.processSection}>
-          <h2>Our Simple 5-Step Process</h2>
-          <div className={styles.processSteps}>
-            <div className={styles.step}>
-              <div className={styles.stepNumber}>1</div>
-              <h3>Free Consultation</h3>
-              <p>Contact us for a complimentary assessment of your travel plans and visa requirements</p>
-            </div>
-            <div className={styles.step}>
-              <div className={styles.stepNumber}>2</div>
-              <h3>Documentation</h3>
-              <p>We provide a customized checklist and help you gather all necessary documents</p>
-            </div>
-            <div className={styles.step}>
-              <div className={styles.stepNumber}>3</div>
-              <h3>Application Preparation</h3>
-              <p>Our experts meticulously prepare your application to maximize approval chances</p>
-            </div>
-            <div className={styles.step}>
-              <div className={styles.stepNumber}>4</div>
-              <h3>Submission & Follow-up</h3>
-              <p>We submit your application and track progress, keeping you informed at every stage</p>
-            </div>
-            <div className={styles.step}>
-              <div className={styles.stepNumber}>5</div>
-              <h3>Visa Approval</h3>
-              <p>Receive your visa and pre-departure briefing - you&apos;re ready to travel!</p>
-            </div>
+      <section className={`${styles.section} ${styles.white}`}>
+        <div className={styles.wrap}>
+          <h2>What we do for you</h2>
+          <div className={styles.services}>
+            {services.map((s) => (
+              <div key={s.title} className={styles.service}>
+                <h3>{s.title}</h3>
+                <ul>
+                  {s.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className={styles.requirementsSection}>
-          <h2>General Tourist Visa Requirements</h2>
-          <p className={styles.requirementsSubtitle}>While requirements vary by country, most tourist visa applications require the following documents. We&apos;ll provide a specific checklist for your destination:</p>
+      <section className={styles.section}>
+        <div className={styles.wrap}>
+          <h2>Your route to a visa, in five steps</h2>
+          <ol className={styles.route}>
+            {steps.map((s) => (
+              <li key={s.title}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-          <div className={styles.requirementsList}>
-            <div className={styles.requirementItem}>
-              <h4>Valid Passport</h4>
-              <p>Passport with at least 6 months validity beyond your intended stay and sufficient blank pages</p>
-            </div>
-            <div className={styles.requirementItem}>
-              <h4>Application Form</h4>
-              <p>Completed visa application form with accurate information and recent photographs</p>
-            </div>
-            <div className={styles.requirementItem}>
-              <h4>Financial Proof</h4>
-              <p>Bank statements, employment letters, or sponsorship documents showing sufficient funds</p>
-            </div>
-            <div className={styles.requirementItem}>
-              <h4>Travel Itinerary</h4>
-              <p>Flight reservations, hotel bookings, and detailed travel plans for your trip</p>
-            </div>
-            <div className={styles.requirementItem}>
-              <h4>Travel Insurance</h4>
-              <p>Comprehensive travel medical insurance covering your entire stay (required for many countries)</p>
-            </div>
-            <div className={styles.requirementItem}>
-              <h4>Supporting Documents</h4>
-              <p>Employment verification, leave approval, property ownership, or family ties documentation</p>
-            </div>
+      <section className={`${styles.section} ${styles.white}`}>
+        <div className={`${styles.wrap} ${styles.split}`}>
+          <div>
+            <h2>Documents you&rsquo;ll usually need</h2>
+            <p className={styles.lead}>Requirements vary by country. Tick what you already have, and we&rsquo;ll give you the exact checklist for your destination.</p>
           </div>
-        </section>
+          <form className={styles.checklist}>
+            {requirements.map((r) => (
+              <label key={r.title}>
+                <input type="checkbox" />
+                <span>
+                  <strong>{r.title}</strong>
+                  {r.text}
+                </span>
+              </label>
+            ))}
+            <div className={styles.checkFoot}>
+              <p>Documents ready: <span className={styles.count} /> of {requirements.length}</p>
+              <button type="reset">Clear ticks</button>
+            </div>
+          </form>
+        </div>
+      </section>
 
-        <section className={styles.whyChoose}>
-          <h2>Why Choose Global Visa Internationals?</h2>
-          <div className={styles.benefitsGrid}>
-            <div className={styles.benefitItem}>
-              <div className={styles.benefitIcon}>🏆</div>
-              <h3>High Success Rate</h3>
-              <p>Over 95% visa approval rate backed by years of expertise and proven strategies</p>
-            </div>
-            <div className={styles.benefitItem}>
-              <div className={styles.benefitIcon}>⚡</div>
-              <h3>Fast Processing</h3>
-              <p>Expedited services available for urgent travel needs with priority handling</p>
-            </div>
-            <div className={styles.benefitItem}>
-              <div className={styles.benefitIcon}>💡</div>
-              <h3>Expert Guidance</h3>
-              <p>Experienced consultants with in-depth knowledge of global immigration laws</p>
-            </div>
-            <div className={styles.benefitItem}>
-              <div className={styles.benefitIcon}>🔒</div>
-              <h3>Secure Process</h3>
-              <p>Confidential handling of your documents with complete data protection</p>
-            </div>
-            <div className={styles.benefitItem}>
-              <div className={styles.benefitIcon}>💬</div>
-              <h3>Personalized Support</h3>
-              <p>Dedicated consultant assigned to your case for end-to-end assistance</p>
-            </div>
-            <div className={styles.benefitItem}>
-              <div className={styles.benefitIcon}>🌐</div>
-              <h3>Global Reach</h3>
-              <p>Visa services for 180+ countries with embassy relationships worldwide</p>
-            </div>
-          </div>
-        </section>
+      <section className={`${styles.section} ${styles.why}`}>
+        <div className={styles.wrap}>
+          <h2>Why choose Global Visa Internationals?</h2>
+          <dl className={styles.benefits}>
+            {benefits.map((b) => (
+              <div key={b.title}>
+                <dt>{b.title}</dt>
+                <dd>{b.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
-        <section className={styles.testimonialSection}>
-          <h2>What Our Clients Say</h2>
+      <section className={styles.section}>
+        <div className={styles.wrap}>
+          <h2>What our clients say</h2>
           <div className={styles.testimonials}>
-            <div className={styles.testimonial}>
-              <p>&quot;Global Visa Internationals made my Europe trip possible! Their team handled everything professionally, and I got my Schengen visa within 2 weeks. Highly recommended!&quot;</p>
-              <div className={styles.testimonialAuthor}>- Priya Sharma, Mumbai</div>
-            </div>
-            <div className={styles.testimonial}>
-              <p>&quot;I was worried about my US tourist visa application, but the consultants guided me through every step. The interview preparation was excellent. Thank you for making my dream vacation happen!&quot;</p>
-              <div className={styles.testimonialAuthor}>- Rajesh Kumar, Delhi</div>
-            </div>
-            <div className={styles.testimonial}>
-              <p>&quot;Professional, efficient, and supportive. They helped our entire family get visas for Canada. The process was smooth, and we felt confident throughout. Worth every penny!&quot;</p>
-              <div className={styles.testimonialAuthor}>- Meena Patel, Ahmedabad</div>
-            </div>
+            {testimonials.map((t) => (
+              <figure key={t.author}>
+                <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+                <figcaption>{t.author}</figcaption>
+              </figure>
+            ))}
           </div>
-        </section>
-        <section>
-          <ReviewSchema />
-          <ReviewCarousel />
-        </section>
-        <section className={styles.faqSection}>
-          <h2>Frequently Asked Questions</h2>
-
-          <div className={styles.faqItem}>
-            <h4>How long does it take to process a tourist visa?</h4>
-            <p>Processing times vary by country, ranging from 3-5 business days to 4-6 weeks. We provide accurate timelines based on your specific destination and offer expedited services where available.</p>
+          <div className={styles.reviews}>
+            <ReviewSchema />
+            <ReviewCarousel />
           </div>
-
-          <div className={styles.faqItem}>
-            <h4>What is your success rate for visa applications?</h4>
-            <p>We maintain a success rate of over 95% across all tourist visa categories. Our expertise in documentation and application preparation significantly increases your chances of approval.</p>
-          </div>
-
-          <div className={styles.faqItem}>
-            <h4>Can you help if my visa was previously rejected?</h4>
-            <p>Absolutely! We specialize in reapplication cases. Our team will analyze your previous rejection, address the issues, and build a stronger application to maximize approval chances.</p>
-          </div>
-
-          <div className={styles.faqItem}>
-            <h4>Do I need to visit your office in person?</h4>
-            <p>Not necessarily. While we welcome in-person consultations, we offer comprehensive online services including video consultations, digital document submission, and remote application support.</p>
-          </div>
-
-          <div className={styles.faqItem}>
-            <h4>What if my travel plans are urgent?</h4>
-            <p>We offer expedited visa services for urgent travel requirements. Contact us immediately, and we&apos;ll assess the feasibility and explore all available options for fast-track processing.</p>
-          </div>
-
-          <div className={styles.faqItem}>
-            <h4>How much do your services cost?</h4>
-            <p>Our fees vary based on the destination country and service level required. We offer transparent pricing with no hidden charges. Contact us for a detailed quote tailored to your specific needs.</p>
-          </div>
-        </section>
-
-        <section className={styles.ctaSection}>
-          <h2>Ready to Start Your Journey?</h2>
-          <p>Don&apos;t let visa complexities hold you back from your dream destination. Let Global Visa Internationals handle the paperwork while you plan the perfect itinerary!</p>
-          <div className={styles.ctaButtons}>
-            {/* <button
-              className={styles.btnPrimary}
-              onClick={() => alert('Call us now at: +91-70222-13466 or WhatsApp: +91-7022213466')}
-            >
-              📞 Call Us Now
-            </button> */}
-            {/* <button
-              className={styles.btnSecondary}
-              onClick={() => alert('Email us at: info@globalvisainternational.com or visit our office for a free consultation!')}
-            >
-              📧 Get Free Consultation
-            </button> */}
-          </div>
-        </section>
-
-        <div className={styles.contactInfo}>
-          <h3>Contact Global Visa Internationals Today</h3>
-          <p className={styles.contactSubtitle}>Our visa experts are ready to assist you with personalized guidance</p>
-          <div className={styles.contactDetails}>
-            <div className={styles.contactItem}>
-              <span>📞</span>
-              <div>
-                <strong>Phone:</strong><br />
-                {/* +1-XXX-XXX-XXXX<br /> */}
-                +91-7022213466
-              </div>
-            </div>
-            <div className={styles.contactItem}>
-              <span>📧</span>
-              <div>
-                <strong>Email:</strong><br />
-                operations@globalvisainternational.com<br />
-                {/* support@globalvisainternational.com */}
-              </div>
-            </div>
-            <div className={styles.contactItem}>
-              <span>💬</span>
-              <div>
-                <strong>WhatsApp:</strong><br />
-                +91-7022213466<br />
-                Available 24/7
-              </div>
-            </div>
-          </div>
-          <p className={styles.contactFooter}>
-            Schedule Your Free Consultation Today - Your Dream Destination Awaits! ✈️
-          </p>
         </div>
-      </div>
-      <div className={styles.formSection}>
-        <VisaForm />
-      </div>
+      </section>
 
+      <section className={`${styles.section} ${styles.white}`}>
+        <div className={`${styles.wrap} ${styles.split}`}>
+          <h2>Frequently asked questions</h2>
+          <div className={styles.faqs}>
+            {faqs.map((f, i) => (
+              <details key={f.q} open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
-
-    </>
+      <section id="enquiry" className={`${styles.section} ${styles.enquiry}`}>
+        <div className={`${styles.wrap} ${styles.enquiryGrid}`}>
+          <div>
+            <h2>Ready to start your journey?</h2>
+            <p className={styles.enquiryLead}>Book a free consultation. We&rsquo;ll handle the paperwork while you plan the itinerary.</p>
+            <ul className={styles.contacts}>
+              <li><span>Phone</span><a href={PHONE_LINK}>{PHONE_DISPLAY}</a></li>
+              <li><span>WhatsApp, 24/7</span><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">Message {PHONE_DISPLAY}</a></li>
+              <li><span>Email</span><a href={`mailto:${EMAIL}`}>{EMAIL.split("@")[0]}@<wbr />{EMAIL.split("@")[1]}</a></li>
+            </ul>
+          </div>
+          <div className={styles.formSection}>
+            <VisaForm />
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
