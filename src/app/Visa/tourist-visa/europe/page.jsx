@@ -19,7 +19,7 @@ export default function Australia() {
     "foundingDate": "2016",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "MG Road",
+      "streetAddress": "137 Brigade Road",
       "addressLocality": "Bengaluru",
       "addressRegion": "Karnataka",
       "postalCode": "560025",
@@ -499,7 +499,7 @@ div.gvi-eu.gvi-eu.gvi-eu ul li, div.gvi-eu.gvi-eu.gvi-eu ol.gvi-steps > li { lis
               "description": "Leading visa consultancy offering expert Europe (Schengen) tourist visa assistance from India. We help with visa application, documentation, interview prep, and more.",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "MG Road",
+                "streetAddress": "137 Brigade Road",
                 "addressLocality": "Bengaluru",
                 "addressRegion": "KA",
                 "postalCode": "560025",

@@ -81,7 +81,7 @@ export const metadata = {
 const PHONE_DISPLAY = "+91-7022213466";
 const PHONE_LINK = "tel:+917022213466";
 const WHATSAPP_LINK = "https://wa.me/917022213466";
-const EMAIL = "operations@globalvisainternational.com";
+const EMAIL = "operations@globalvisainternationals.com";
 
 const destinations = [
   { code: "JFK", name: "United States", visa: "B1/B2 visa", text: "Visit family, explore national parks, or experience the American dream. We handle tourist and business visitor visas with high success rates." },
@@ -124,7 +124,7 @@ const requirements = [
 ];
 
 const benefits = [
-  { title: "High success rate", text: "Over 95% visa approval rate, backed by years of expertise." },
+  { title: "High success rate", text: "98% visa approval rate, backed by years of expertise." },
   { title: "Fast processing", text: "Expedited services for urgent travel needs, with priority handling." },
   { title: "Expert guidance", text: "Experienced consultants with in-depth knowledge of immigration rules." },
   { title: "Secure process", text: "Confidential handling of your documents with complete data protection." },
@@ -172,7 +172,7 @@ const jsonLd = [
     telephone: PHONE_DISPLAY,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "MG Road",
+      streetAddress: "137 Brigade Road",
       addressLocality: "Bengaluru",
       addressRegion: "Karnataka",
       postalCode: "560025",

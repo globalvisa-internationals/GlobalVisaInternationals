@@ -380,7 +380,7 @@ export default function Canada() {
         "https://www.globalvisainternationals.com/gvilogo.png",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "MG Road",
+        streetAddress: "137 Brigade Road",
         addressLocality: "Bengaluru",
         addressRegion: "Karnataka",
         postalCode: "560025",

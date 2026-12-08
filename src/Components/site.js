@@ -14,7 +14,7 @@ export const SITE = {
   logo: "/gvilogo.png", // ⚠ some old pages used /logo.png: keep whichever file really exists in /public
   twitter: "@GLOBALVISA1505",
   address: {
-    streetAddress: "GF-9, Business Point, MG Road",
+    streetAddress: "GF-9, Business Point, 137 Brigade Road",
     addressLocality: "Bengaluru",
     addressRegion: "Karnataka",
     postalCode: "560025",

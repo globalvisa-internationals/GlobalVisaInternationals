@@ -30,12 +30,12 @@ const OG_IMAGE = `${SITE_URL}/GVI_Banner.webp`;
 export const metadata = {
   title: "About Us | Global Visa Internationals – Visa Consultants in Bangalore",
   description:
-    "Meet Global Visa Internationals, trusted visa and immigration consultants in Bangalore led by founder Anusha Prashanth. Student, tourist, work, business and PR visas for 45+ countries, with 75,000+ clients guided.",
+    "Meet Global Visa Internationals, trusted visa and immigration consultants in Bangalore led by founder Anusha Prashanth. Student, tourist, work, business and PR visas for 45+ countries, with 10,000+ clients guided.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "About Global Visa Internationals | Trusted Immigration Consultants in Bangalore",
     description:
-      "Expert PR, work, study and visit visa guidance for Canada, Australia, USA, UK and Europe. 75,000+ clients guided since 2016.",
+      "Expert PR, work, study and visit visa guidance for Canada, Australia, USA, UK and Europe. 10,000+ clients guided since 2016.",
     url: PAGE_URL,
     siteName: "Global Visa Internationals",
     locale: "en_IN",
@@ -46,7 +46,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "About Global Visa Internationals | Trusted Immigration Consultants",
     description:
-      "Learn about Global Visa Internationals: PR, work, study and tourist visa support with 75,000+ clients guided.",
+      "Learn about Global Visa Internationals: PR, work, study and tourist visa support with 10,000+ clients guided.",
     site: "@GLOBALVISA1505",
     creator: "@GLOBALVISA1505",
     images: [OG_IMAGE],
@@ -77,7 +77,7 @@ const VALUES = [
 
 const FEATURES = [
   { Icon: Shield, title: "Trust & Transparency", text: "No hidden fees, no false promises. Honest assessments and clear communication at every step." },
-  { Icon: Award, title: "Proven Track Record", text: "75,000+ clients guided across 45+ countries, with consistently high approval rates." },
+  { Icon: Award, title: "Proven Track Record", text: "10,000+ clients guided across 45+ countries, with consistently high approval rates." },
   { Icon: Users, title: "Personalised Guidance", text: "A tailored strategy for each client based on their unique profile and goals." },
   { Icon: Globe, title: "Global Network", text: "Offices in London and Bangalore give you local expertise with a global perspective." },
   { Icon: CheckCircle, title: "End-to-End Support", text: "Complete assistance from documentation to post-approval guidance." },
@@ -114,7 +114,7 @@ const COUNTRIES = [
 // Shown on the page AND in the FAQ schema, so they always match
 const FAQS = [
   { q: "Who founded Global Visa Internationals?", a: "Global Visa Internationals was founded by Mrs. Anusha Prashanth, who leads the team with hands-on experience in visa and immigration work." },
-  { q: "Where is your office?", a: "Our Bangalore office is at GF-9, Business Point, MG Road, Bengaluru 560025, open Monday to Saturday, 10:00 AM to 6:00 PM. We also have an office in London." },
+  { q: "Where is your office?", a: "Our Bangalore office is at GF-9, Business Point, 137 Brigade Road, Bengaluru 560025, open Monday to Saturday, 10:00 AM to 6:00 PM. We also have an office in London." },
   { q: "Which visa types do you help with?", a: "Student, tourist, work, business, family and spouse visas, permanent residency, and visa refusal appeals, plus documentation and notary support." },
   { q: "How many countries do you support?", a: "We assist with visas for 45+ countries, including Canada, the USA, the UK, Australia, Schengen countries, New Zealand, Japan, Singapore and the UAE." },
   { q: "How do I book a free consultation?", a: "Fill in the form on this page, call us, or message us on WhatsApp. A visa specialist will contact you to understand your profile and suggest the right route." },
@@ -145,7 +145,7 @@ function StructuredData() {
         founder: { "@id": founder },
         address: {
           "@type": "PostalAddress",
-          streetAddress: "GF-9, Business Point, MG Road",
+          streetAddress: "GF-9, Business Point, 137 Brigade Road",
           addressLocality: "Bengaluru",
           addressRegion: "Karnataka",
           postalCode: "560025",
@@ -471,7 +471,7 @@ export default function About() {
             <div>
               <h2 id="visit-title">Visit our Bangalore office</h2>
               <address>
-                GF-9, Business Point, MG Road, Bengaluru, Karnataka 560025
+                GF-9, Business Point, 137 Brigade Road, Bengaluru, Karnataka 560025
               </address>
               <p>Monday to Saturday, 10:00 AM to 6:00 PM</p>
             </div>
