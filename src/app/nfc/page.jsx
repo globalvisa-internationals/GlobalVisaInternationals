@@ -136,7 +136,7 @@ export default function LandingPage() {
                             </a>
 
                             <div className={styles.socialIcons}>
-                                <a href="https://wa.me/+917022213466"><FaWhatsapp /></a>
+                                <a href="https://wa.me/917022213466"><FaWhatsapp /></a>
                                 <a href="https://instagram.com/globalvisa_internationals/"><FaInstagram /></a>
                                 <a href="http://linkedin.com/company/globalvisainternationals"><FaLinkedin /></a>
                                 <a href="https://www.youtube.com/@GLOBALVISAINTERNATIONALS"><FaYoutube /></a>

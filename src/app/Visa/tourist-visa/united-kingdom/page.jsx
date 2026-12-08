@@ -188,7 +188,7 @@ export default function UKTouristVisa() {
         "priceRange": "₹₹",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "MG Road",
+          "streetAddress": "137 Brigade Road",
           "addressLocality": "Bengaluru",
           "addressRegion": "Karnataka",
           "postalCode": "560025",
@@ -235,7 +235,7 @@ export default function UKTouristVisa() {
         "email": "operations@globalvisainternationals.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "MG Road",
+          "streetAddress": "137 Brigade Road",
           "addressLocality": "Bengaluru",
           "addressRegion": "Karnataka",
           "postalCode": "560025",

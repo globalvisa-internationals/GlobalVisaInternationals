@@ -13,7 +13,7 @@ export const SITE = {
   // Set to false if you do not add that file, so breadcrumbs never point to a 404.
   hubEnabled: true,
   address: {
-    streetAddress: 'MG Road',
+    streetAddress: '137 Brigade Road',
     addressLocality: 'Bengaluru',
     addressRegion: 'Karnataka',
     postalCode: '560025',

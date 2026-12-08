@@ -205,7 +205,7 @@ export default function Schengen_Visa_Assistance() {
       telephone: "+91-7022213466",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "MG Road",
+        streetAddress: "137 Brigade Road",
         addressLocality: "Bengaluru",
         addressRegion: "Karnataka",
         postalCode: "560025",
@@ -278,7 +278,7 @@ export default function Schengen_Visa_Assistance() {
       priceRange: "₹₹",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "MG Road",
+        streetAddress: "137 Brigade Road",
         addressLocality: "Bengaluru",
         addressRegion: "Karnataka",
         postalCode: "560025",
