@@ -114,7 +114,7 @@ const COUNTRIES = [
 // Shown on the page AND in the FAQ schema, so they always match
 const FAQS = [
   { q: "Who founded Global Visa Internationals?", a: "Global Visa Internationals was founded by Mrs. Anusha Prashanth, who leads the team with hands-on experience in visa and immigration work." },
-  { q: "Where is your office?", a: "Our Bangalore office is at GF-9, Business Point, 137 Brigade Road, Bengaluru 560025, open Monday to Saturday, 10:00 AM to 6:00 PM. We also have an office in London." },
+  { q: "Where is your office?", a: "Our Bangalore office is at GF-9, Business Point, 137 Brigade Road, Bengaluru 560025, open Monday to Saturday, 10:00 AM to 7:00 PM. We also have an office in London." },
   { q: "Which visa types do you help with?", a: "Student, tourist, work, business, family and spouse visas, permanent residency, and visa refusal appeals, plus documentation and notary support." },
   { q: "How many countries do you support?", a: "We assist with visas for 45+ countries, including Canada, the USA, the UK, Australia, Schengen countries, New Zealand, Japan, Singapore and the UAE." },
   { q: "How do I book a free consultation?", a: "Fill in the form on this page, call us, or message us on WhatsApp. A visa specialist will contact you to understand your profile and suggest the right route." },
@@ -156,7 +156,7 @@ function StructuredData() {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
           opens: "10:00",
-          closes: "18:00",
+          closes: "19:00",
         },
         areaServed: [{ "@type": "City", name: "Bengaluru" }, { "@type": "Country", name: "India" }],
         sameAs: [
@@ -473,7 +473,7 @@ export default function About() {
               <address>
                 GF-9, Business Point, 137 Brigade Road, Bengaluru, Karnataka 560025
               </address>
-              <p>Monday to Saturday, 10:00 AM to 6:00 PM</p>
+              <p>Monday to Saturday, 10:00 AM to 7:00 PM</p>
             </div>
           </section>
 

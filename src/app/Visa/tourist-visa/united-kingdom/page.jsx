@@ -211,7 +211,7 @@ export default function UKTouristVisa() {
               "Saturday"
             ],
             "opens": "10:00",
-            "closes": "18:00"
+            "closes": "19:00"
           }
         ],
         "parentOrganization": {

@@ -23,7 +23,7 @@ export const SITE = {
   hours: {
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     opens: "10:00",
-    closes: "18:00",
+    closes: "19:00",
   },
   geo: { lat: 12.9716, lng: 77.5946 },
   hasMap: "https://www.mappls.com/digipin/4P3-J4J-8849",

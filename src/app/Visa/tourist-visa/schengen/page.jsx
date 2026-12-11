@@ -228,7 +228,7 @@ export default function Schengen_Visa_Assistance() {
             "Saturday",
           ],
           opens: "10:00",
-          closes: "18:00",
+          closes: "19:00",
         },
       ],
       sameAs: [
