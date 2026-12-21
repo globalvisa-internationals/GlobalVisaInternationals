@@ -105,7 +105,7 @@ export default function Canada() {
               "description": "Trusted visa consultants helping Indian travelers with Canada visa refusal appeals, re-applications, and expert support.",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "MG Road",
+                "streetAddress": "137 Brigade Road",
                 "addressLocality": "Bengaluru",
                 "addressRegion": "KA",
                 "postalCode": "560025",

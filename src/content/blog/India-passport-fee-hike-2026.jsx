@@ -123,7 +123,7 @@ export default function IndiaPassportFeeHike2026() {
                     <p className="text-stone-600 leading-relaxed text-center sm:text-left">
                         <strong className="text-[#0A2240]">Confused about what these changes mean for your visa application?</strong>{" "}
                         Global Visa Internationals — Bangalore's trusted immigration consultants since 2016,
-                        with 75,000+ clients and a 98% approval rate — is here to help.{" "}
+                        with 10,000+ clients and a 98% approval rate — is here to help.{" "}
                         <a
                             href="https://www.globalvisainternationals.com/contact"
                             className="text-amber-600 font-semibold underline underline-offset-2 hover:text-[#0A2240] transition-colors"
@@ -459,7 +459,7 @@ export default function IndiaPassportFeeHike2026() {
                                 Need Help With Your Visa?
                             </h2>
                             <p className="text-stone-300 text-sm mt-2 leading-relaxed">
-                                Global Visa Internationals — 75,000+ clients, 98% success rate,
+                                Global Visa Internationals — 10,000+ clients, 98% success rate,
                                 MARA & ICCRC certified consultants, based in Brigade Road, Bangalore.
                                 Free eligibility assessment, no obligation.
                             </p>

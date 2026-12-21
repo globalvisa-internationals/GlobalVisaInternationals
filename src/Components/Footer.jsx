@@ -23,7 +23,7 @@ const SERVICES = [
     { label: "Canada PR Visa", href: "/Visa/permanent-residency-visa/canada-pr-visa" },
     { label: "Australia PR Visa", href: "/Visa/permanent-residency-visa/australia-pr-visa" },
     { label: "Schengen & Europe Visa", href: "/Visa/tourist-visa/schengen" },
-    { label: "UK Business & Investor Visa", href: "/Visa/business/uk" },
+    { label: "UK Business & Investor Visa", href: "/Visa/business-visa/uk" },
     { label: "UK Student Visa", href: "/Visa/student-visa/uk" },
 ];
 
@@ -215,7 +215,7 @@ export default function Footer() {
                             <p className={styles.tagline}>Navigating Your Global Journey</p>
 
                             <p className={styles.about}>
-                                With over <strong>12+ years of experience</strong>, Global Visa
+                                With over <strong>10+ years of experience</strong>, Global Visa
                                 Internationals is a trusted immigration consultant in Bangalore, delivering
                                 visa processing, relocation services and compliance support for individuals,
                                 families and businesses.

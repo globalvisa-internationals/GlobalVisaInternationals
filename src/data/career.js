@@ -29,7 +29,7 @@ export const CAREER = {
     { t: 'Freshers welcome', d: 'Both open roles are for people starting their career. No prior experience needed.' },
     { t: 'Real client work', d: 'Work with applicants on actual cases, from eligibility checks to documentation.' },
     { t: 'Learn many countries', d: 'Build knowledge across visa routes for several destinations.' },
-    { t: 'Central location', d: 'Our office is on MG Road, Bengaluru.' },
+    { t: 'Central location', d: 'Our office is on 137 Brigade Road, Bengaluru.' },
   ],
 
   roles: [

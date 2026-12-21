@@ -41,8 +41,6 @@ const NavBar = () => {
         setOpenDropdown(null);
       }
       // Close menu + dropdowns on link click
-
-
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
@@ -80,7 +78,8 @@ const NavBar = () => {
 
           {/* Dropdown Menus */}
           {NAV_ITEMS.map(({ title, path, countries }) => (
-            <li
+            <li 
+              href={`/Visa/${path}`}
               key={title}
               className={styles.submenuContainer}
               onMouseEnter={() => window.innerWidth > 768 && setOpenDropdown(title)}
@@ -90,7 +89,7 @@ const NavBar = () => {
                 className={styles.submenuToggle}
                 aria-expanded={openDropdown === title}
                 onClick={() => handleSubmenuToggle(title)}
-                title={`${title} VISA`}
+                title={`${title}`}
               >
                 {title} <FaChevronDown className={clsx(styles.dropdownIcon, { [styles.rotate]: openDropdown === title })} />
               </button>

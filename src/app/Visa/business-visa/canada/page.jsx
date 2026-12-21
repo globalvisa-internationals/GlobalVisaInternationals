@@ -252,7 +252,7 @@ function StructuredData() {
         telephone: "+91-7022213466",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "GF-9, Business Point, MG Road",
+          streetAddress: "GF-9, Business Point, 137 Brigade Road",
           addressLocality: "Bengaluru",
           addressRegion: "Karnataka",
           postalCode: "560025",
@@ -262,7 +262,7 @@ function StructuredData() {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
           opens: "10:00",
-          closes: "18:00",
+          closes: "19:00",
         },
         areaServed: { "@type": "Country", name: "India" },
         sameAs: [

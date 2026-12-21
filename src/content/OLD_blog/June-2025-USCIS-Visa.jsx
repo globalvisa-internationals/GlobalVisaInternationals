@@ -80,7 +80,7 @@ export default function USVisaBulletinJuly2025() {
               "foundingDate": "2016",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "MG Road",
+                "streetAddress": "137 Brigade Road",
                 "addressLocality": "Bengaluru",
                 "addressRegion": "Karnataka",
                 "postalCode": "560025",

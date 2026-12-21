@@ -152,7 +152,7 @@ export default function JapanTouristVisa() {
     "telephone": "+91-7022213466",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "MG Road",
+      "streetAddress": "137 Brigade Road",
       "addressLocality": "Bengaluru",
       "addressRegion": "Karnataka",
       "postalCode": "560025",
@@ -167,7 +167,7 @@ export default function JapanTouristVisa() {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
       "opens": "10:00",
-      "closes": "18:00"
+      "closes": "19:00"
     }],
     "sameAs": [
       "https://www.facebook.com/globalvisainternationals/",
